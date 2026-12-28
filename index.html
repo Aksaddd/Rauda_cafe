@@ -90,6 +90,8 @@ h2:focus{outline:none;box-shadow:none}
 .hero{background:radial-gradient(ellipse 62% 52% at 50% 50%,#1a0f0785,#1a0f0752 55%,#1a0f0700)}
 /* phones: solid tan in place of live blur, which would be redrawn over the moving film on every frame */
 @media(hover:none),(max-width:760px){.btn,#float,.hero .btn{-webkit-backdrop-filter:none;backdrop-filter:none}.btn,#float{background:#d6bd9af2}.hero .btn{background:#94805fd9}}
+/* phones: the floating button sits past the panel and photo edges, so it never half lines up with them */
+@media(max-width:760px){#float{right:max(.4375rem,env(safe-area-inset-right));background:#d6bd9a}}
 /* bolder text and framed media, so both stand apart from the film. Marcellus has one weight, so a thin stroke thickens it */
 :root{--soft:#43382f;--frame:#321b0f}
 body{font-weight:600}h1,h2,h3,.brew b,.bread b,.reel figcaption,#zoom p,dialog a,#order summary,#order footer b{-webkit-text-stroke:.028em currentColor}

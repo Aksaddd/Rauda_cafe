@@ -92,6 +92,13 @@ h2:focus{outline:none;box-shadow:none}
 @media(hover:none),(max-width:760px){.btn,#float,.hero .btn{-webkit-backdrop-filter:none;backdrop-filter:none}.btn,#float{background:#d6bd9af2}.hero .btn{background:#94805fd9}}
 /* phones: the floating button sits past the panel and photo edges, so it never half lines up with them */
 @media(max-width:760px){#float{right:max(.4375rem,env(safe-area-inset-right));background:#d6bd9a}}
+#shade{transition:opacity .7s ease-out}#shade.deep{opacity:1}
+/* the bar fades by opacity only, and clears quickly on the way back up so the two logos never overlap */
+#bar,.past #bar{background:none}#bar::before{content:"";position:absolute;inset:0;z-index:-1;background:#1f1a18e6;opacity:0;will-change:opacity;transition:opacity .15s}.past #bar::before{opacity:1;transition-duration:.35s}
+#bar .logo{transition:opacity .12s,visibility .12s}.past #bar .logo{transition-duration:.35s}
+#float{transition:opacity .15s,transform .15s,visibility .15s}.past #float{transition-duration:.35s}
+/* phones: run the film on under the browser's bottom bar */
+@media(hover:none) and (max-aspect-ratio:3/4){#film{height:calc(100vh + 7rem);height:calc(100lvh + 7rem)}}
 /* bolder text and framed media, so both stand apart from the film. Marcellus has one weight, so a thin stroke thickens it */
 :root{--soft:#43382f;--frame:#321b0f}
 body{font-weight:600}h1,h2,h3,.brew b,.bread b,.reel figcaption,#zoom p,dialog a,#order summary,#order footer b{-webkit-text-stroke:.028em currentColor}
@@ -155,9 +162,9 @@ const tall=matchMedia('(max-aspect-ratio:3/4)');const can=c=>v.canPlayType('vide
 // newest format the browser plays: AV1, then HEVC (most iPhones), then H.264
 const kinds=[can('av01.0.08M.08')?'-av1':0,can('hvc1.2.4.L123.B0')?'-hevc':0,''].filter(k=>k!==0);
 let pick=()=>{if(!want)return;const k=kinds[0],big=k==='-hevc'||k==='-av1'&&innerWidth*devicePixelRatio>2000;v.src=(tall.matches?'meadow-tall-2':big?'meadow-big-2':'meadow-2')+k+'.mp4'};v.onerror=()=>{if(kinds.length>1&&want){kinds.shift();pick();sync()}};v.muted=true;pick();tall.onchange=()=>{v.classList.remove('on');pick();sync()};v.onplaying=()=>v.classList.add('on');
-// one opacity change per screen refresh, and none once the shade is full
-let vh=innerHeight,due=0,was='';const shade=()=>{due=0;const o=Math.min(1,.34+scrollY/vh*1.1).toFixed(2);if(o!==was)$('shade').style.opacity=was=o};
-addEventListener('scroll',()=>{due||(due=requestAnimationFrame(shade));clearTimeout(rest);rest=setTimeout(()=>{rest=0;roll()},160)},{passive:true});
+// the shade has two states and fades between them on a timer: tying it to scroll position flickers on iPhones
+let vh=innerHeight,deep=false;const shade=()=>{const d=scrollY>vh*(deep?.18:.28);if(d!==deep)$('shade').classList.toggle('deep',deep=d)};
+addEventListener('scroll',()=>{shade();clearTimeout(rest);rest=setTimeout(()=>{rest=0;roll()},160)},{passive:true});
 let rest=0,wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;vh=innerHeight;shade()}});shade();
 const sync=()=>{want?v.play().catch(()=>{}):v.pause()};
 // clips play only while on screen, and wait for the scroll to settle so it stays smooth

@@ -37,4 +37,5 @@ With `CATER.endpoint` empty, the finished order opens as a text message to the c
 - Browsers keep photos and videos for 30 days (set in `vercel.json`). When you replace a photo or video, give it a new file name so returning visitors see it
 - Clips and photos load only as visitors reach them
 - Visitors who ask their device for less motion or data get still photos, with no background film download
+- Each photo has a small version (`-s`) for the page and a large one (`-l`) for sharp screens and the photo viewer; add both
 - Keep any new background video under 2 MB

@@ -21,13 +21,6 @@ Then open http://localhost:8000. Any static host can serve the folder as it is.
 - Catering orders: the `CATER` settings in the script (phone, notice period, hours, items without a price). Prices come from the `M` list
 - Background video: `garden` (wide screens) and `garden-tall` (phones), each as a small AV1 file with an H.264 fallback
 
-## Confirm before launch
-
-- License for the background recording, which carries a third-party watermark
-- The café's approval to use its Instagram clips and photos
-- Names and prices of items that are not on the printed menu
-- Catering: minimum notice, delivery area, and that the café's number receives text messages
-
 ## Catering orders
 
 With `CATER.endpoint` empty, the finished order opens as a text message to the café, and can also be copied. Set `endpoint` to a form or order service address to have orders sent there as JSON instead.

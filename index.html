@@ -87,12 +87,12 @@ body{font-weight:600}h1,h2,h3,.brew b,.bread b,.reel figcaption,#zoom p,dialog a
 .grid p,.top p,.brew p,.bread p,.cater p{color:#f8f0e6}.sheet .top p,.two p{color:var(--soft)}
 .window,.band:not(.sheet){text-shadow:0 1px 3px #140d08e6,0 0 .875rem #140d08b3}.btn,#float{text-shadow:none}
 /* walnut frames: the moulding sits over the picture edge, casts a shadow on it, and hangs off the wall. Light comes from the upper left */
-.fr{position:relative;display:block;min-width:0;--f:1.125rem;box-shadow:.125rem .1875rem .25rem #0a0604b3,.5rem .875rem 1.75rem #0a0604a6}
-.fr::after{content:"";position:absolute;inset:0;pointer-events:none;border:var(--f) solid var(--frame);border-image:url(frame-1.webp) 80 stretch;box-shadow:inset .25rem .375rem .5rem #0a0604a6,inset 0 0 .1875rem #0a0604cc}
+.fr{position:relative;display:block;min-width:0;--f:.5rem;box-shadow:.0625rem .125rem .1875rem #0a0604b3,.375rem .625rem 1.375rem #0a060499}
+.fr::after{content:"";position:absolute;inset:0;pointer-events:none;border:var(--f) solid var(--frame);border-image:url(frame-1.webp) 80 stretch;box-shadow:inset .125rem .1875rem .3125rem #0a060499,inset 0 0 .125rem #0a0604b3}
 .v2::after{border-image-source:url(frame-2.webp)}.v3::after{border-image-source:url(frame-3.webp)}
-@media(max-width:760px){.fr{--f:13px}}
+@media(max-width:760px){.fr{--f:6px}}
 </style></head><body>
-<div id="film" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/4)" srcset="garden-tall-2.webp"><img src="garden-2.webp" alt=""></picture><video muted loop playsinline preload="none"></video></div>
+<div id="film" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/4)" srcset="garden-tall-2.webp"><img src="garden-3.webp" alt=""></picture><video muted loop playsinline preload="none"></video></div>
 <div id="bar"><a class="logo" href="#top" aria-label="Rauda Café, back to top"></a><button id="open" aria-label="Open menu"><i></i></button></div>
 <dialog id="nav" aria-label="Site menu"><button id="close" aria-label="Close menu">×</button><a href="#top">Home</a><a href="#lattes">Lattes and chai</a><a href="#matcha">Matcha and refreshers</a><a href="#honeycomb">Honeycomb bread</a><a href="#kitchen">From the kitchen</a><a href="#baked">Baked goods and sweets</a><a href="#cafe">Inside the café</a><a href="#downstairs">Game room</a><a href="#menu">Full menu</a><a href="#catering">Catering</a><a href="#merch">Merch</a><a href="#visit">Hours and directions</a></dialog>
 <main>
@@ -139,7 +139,7 @@ const nav=$('nav');$('open').onclick=()=>nav.showModal();$('close').onclick=()=>
 // visitors who ask for less motion or less data get the still photos, and no film is downloaded
 const v=document.querySelector('video'),want=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData);
 // tall film for phones, wide film for monitors; swaps when the screen turns
-const tall=matchMedia('(max-aspect-ratio:3/4)');let av1=v.canPlayType('video/mp4; codecs="av01.0.08M.08"')?'-av1':'',pick=()=>{if(want)v.src=(tall.matches?'garden-tall-2':'garden-2')+av1+'.mp4'};v.onerror=()=>{if(av1&&want){av1='';pick();sync()}};v.muted=true;pick();tall.onchange=()=>{v.classList.remove('on');pick();sync()};v.onplaying=()=>v.classList.add('on');
+const tall=matchMedia('(max-aspect-ratio:3/4)');let av1=v.canPlayType('video/mp4; codecs="av01.0.08M.08"')?'-av1':'',pick=()=>{if(want)v.src=(tall.matches?'garden-tall-2':'garden-3')+av1+'.mp4'};v.onerror=()=>{if(av1&&want){av1='';pick();sync()}};v.muted=true;pick();tall.onchange=()=>{v.classList.remove('on');pick();sync()};v.onplaying=()=>v.classList.add('on');
 const sync=()=>{want?v.play().catch(()=>{}):v.pause()};
 // clips play only while on screen
 const clips=[...document.querySelectorAll('main video')],seen=new Set,roll=()=>clips.forEach(c=>{c.muted=true;want&&seen.has(c)&&!$('zoom').open?c.play().catch(()=>{}):c.pause()});

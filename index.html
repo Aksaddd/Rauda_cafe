@@ -81,13 +81,16 @@ h2:focus{outline:none;box-shadow:none}
 @media(max-width:760px){.cater{grid-template-columns:minmax(0,1fr)}#order{width:100%;height:100%;height:100dvh;max-width:none;border-radius:0}#order header,#order footer{padding-left:18px!important;padding-right:18px!important}#obody{padding:14px 18px 28px}#order .btn{padding:0 16px}.of{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 12px}.of .m{grid-column:1/-1}}
 @media(max-height:500px){#order{height:100%;height:100dvh}#order header{padding-top:4px;padding-bottom:4px}#order header p{display:none}#order footer{padding-top:6px!important;padding-bottom:6px!important}}
 /* bolder text and framed media, so both stand apart from the film. Marcellus has one weight, so a thin stroke thickens it */
-:root{--soft:#43382f;--frame:#54301c}
+:root{--soft:#43382f;--frame:#321b0f}
 body{font-weight:600}h1,h2,h3,.brew b,.bread b,.reel figcaption,#zoom p,dialog a,#order summary,#order footer b{-webkit-text-stroke:.028em currentColor}
 .grid h3 span,#order summary i,.btn{-webkit-text-stroke:0}.grid h3 span{font-weight:700;flex:none}.btn,#order .btn,.cater .btn{font-weight:700}.menus li b,.of label,.of legend{font-weight:700}
 .grid p,.top p,.brew p,.bread p,.cater p{color:#f8f0e6}.sheet .top p,.two p{color:var(--soft)}
 .window,.band:not(.sheet){text-shadow:0 1px 3px #140d08e6,0 0 .875rem #140d08b3}.btn,#float{text-shadow:none}
-.grid img,.grid video,.brew video,.bread img,.reel img,.pair img,.cater img{border:.3125rem solid var(--frame);box-shadow:0 .5rem 1.5rem #140d0880}
-@media(max-width:760px){.grid img,.grid video,.brew video,.bread img,.reel img,.pair img,.cater img{border-width:4px}}
+/* walnut frames: the moulding sits over the picture edge, casts a shadow on it, and hangs off the wall. Light comes from the upper left */
+.fr{position:relative;display:block;min-width:0;--f:1.125rem;box-shadow:.125rem .1875rem .25rem #0a0604b3,.5rem .875rem 1.75rem #0a0604a6}
+.fr::after{content:"";position:absolute;inset:0;pointer-events:none;border:var(--f) solid var(--frame);border-image:url(frame-1.webp) 80 stretch;box-shadow:inset .25rem .375rem .5rem #0a0604a6,inset 0 0 .1875rem #0a0604cc}
+.v2::after{border-image-source:url(frame-2.webp)}.v3::after{border-image-source:url(frame-3.webp)}
+@media(max-width:760px){.fr{--f:13px}}
 </style></head><body>
 <div id="film" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/4)" srcset="garden-tall-2.webp"><img src="garden-2.webp" alt=""></picture><video muted loop playsinline preload="none"></video></div>
 <div id="bar"><a class="logo" href="#top" aria-label="Rauda Café, back to top"></a><button id="open" aria-label="Open menu"><i></i></button></div>
@@ -145,6 +148,8 @@ $('zoom').addEventListener('close',()=>{$('zoom').querySelector('video').pause()
 sync();
 const io=new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle(e.target.id==='top'?'past':'end',(e.target.id==='top')!==e.isIntersecting)),{rootMargin:'-60px 0px 0px'});
 io.observe($('top'));io.observe($('visit'));
+// hang every photo and clip in one of three walnut frames
+document.querySelectorAll('.grid img,.grid video,.brew video,.bread img,.reel img,.pair img,.cater img').forEach((e,n)=>{const f=document.createElement('span');f.className='fr v'+(n*2%3+1);e.replaceWith(f);f.append(e)});
 const at=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -54% 0px'});
 document.querySelectorAll('main>section').forEach(s=>at.observe(s));
 // photo viewer: every site photo opens large, with previous and next

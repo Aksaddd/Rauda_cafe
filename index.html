@@ -30,7 +30,6 @@ html{scroll-behavior:smooth;overflow-x:clip;font-size:max(100%,min(5.7px + .714v
 @keyframes stem{to{stroke-dashoffset:0}}
 @keyframes title{to{opacity:1;transform:none}}@keyframes leaf{to{opacity:1;transform:rotate(var(--a)) scale(var(--s,1))}}@keyframes up{from{opacity:0;transform:translateY(0.75rem)}}
 .hero p{font-size:1.1875rem;margin-top:clamp(1.75rem,4vh,3rem);animation:up 1.2s 1.5s ease-in-out both}.hero .btn{margin-top:1.625rem;color:#fff;animation:up 1.2s 1.6s ease-in-out both;background:#dcc09a80;border:1px solid #f0dcc099;-webkit-backdrop-filter:blur(0.625rem) saturate(1.3);backdrop-filter:blur(0.625rem) saturate(1.3);box-shadow:inset 0 1px 0 #ffffff40,0 0.5rem 1.5rem #140d0840;text-shadow:0 1px 3px #140d08a6;transition:background .3s,border-color .3s}.hero .btn:hover{background:#dcc09a99;border-color:#f0dcc0d9}.hero .ig{margin-top:1.125rem;min-height:2.75rem;display:flex;align-items:center;text-underline-offset:0.3125rem;animation:up 1.2s 1.7s ease-in-out both}
-#pause{position:fixed;z-index:15;left:1.125rem;bottom:1.125rem;width:2.875rem;height:2.875rem;border:0;border-radius:50%;background:#140d08a6;cursor:pointer;display:grid;place-items:center}#pause i{width:0.875rem;height:1rem;border:solid #fff;border-width:0 0.3125rem}#pause.off i{width:0;height:0;border-width:0.5rem 0 0.5rem 0.875rem;border-color:#0000 #0000 #0000 #fff;margin-left:3px}
 /* corner logo, menu drawer, floating button */
 #bar{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;height:4.25rem;padding:0 max(1.125rem,2.4vw);color:#f6eee5;pointer-events:none;transition:background .4s}#bar>*{pointer-events:auto}#bar .logo{width:6.5rem;opacity:0;visibility:hidden;transition:.5s}
 .past #bar{background:#1f1a18e6}.past #bar .logo{opacity:1;visibility:visible}
@@ -49,7 +48,7 @@ figure{margin:0}.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-po
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.75rem,5vw,4.5rem);align-items:center}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0.875rem}.pair img{aspect-ratio:3/4.4;object-fit:cover}.two p{margin-top:1rem;color:var(--soft)}
 .visit{min-height:92vh;display:grid;place-items:center;padding:6.25rem 1.125rem;background:#140d0880;text-align:center}.visit dl{display:flex;flex-wrap:wrap;justify-content:center;gap:1.75rem clamp(1.75rem,5vw,4.5rem);margin:2.25rem 0}.visit dt{color:var(--glow);margin-bottom:0.25rem}.visit dd{margin:0;font-size:1.1875rem}
 footer{position:relative;padding-bottom:5.5rem!important;background:#15110f;color:#bcaea2;padding:1.75rem max(5vw,1.125rem);font-size:0.9375rem}footer .in{display:flex;flex-wrap:wrap;gap:0.5rem 1.75rem;justify-content:space-between}
-@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.grid h3{font-size:1.1875rem;flex-direction:column;gap:2px}.grid h3 span{font-size:1rem}.two{grid-template-columns:minmax(0,1fr)}.menus{columns:1}.hero{--w:min(52vw,31.25rem)}#float{left:4.75rem;right:1.125rem}footer{padding-bottom:1.75rem}}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.grid h3{font-size:1.1875rem;flex-direction:column;gap:2px}.grid h3 span{font-size:1rem}.two{grid-template-columns:minmax(0,1fr)}.menus{columns:1}.hero{--w:min(52vw,31.25rem)}#float{min-height:44px;padding:0 18px;font-size:15px}footer{padding-bottom:1.75rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 /* photo viewer */
 .zoomable{cursor:zoom-in}.zoomable:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
@@ -63,7 +62,7 @@ h2:focus{outline:none;box-shadow:none}
 /* phones: larger logo, one-line address, room for notches */
 @media(max-width:760px){.hero{--w:min(56vw,31rem)}.hero p{font-size:clamp(15px,4.5vw,19px);white-space:nowrap}.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.grid{gap:30px 14px}.grid p{font-size:15px;line-height:1.45}.grid figure:last-child:nth-child(odd){grid-column:1/-1}.grid figure:last-child:nth-child(odd) img{aspect-ratio:4/3}}
 #bar{padding-left:max(18px,2.4vw,env(safe-area-inset-left));padding-right:max(18px,2.4vw,env(safe-area-inset-right))}
-#pause{left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom))}#float{bottom:max(18px,env(safe-area-inset-bottom))}
+#float{bottom:max(18px,env(safe-area-inset-bottom))}
 #bar .logo{position:relative}#bar .logo::after{content:"";position:absolute;inset:-8px 0}.visit dd a{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0}
 /* phones held sideways */
 @media(max-height:500px) and (orientation:landscape){.hero{--w:min(34vw,72vh);padding:44px 18px 20px}.hero p{margin-top:14px}.hero .btn{margin-top:12px;min-height:44px}.hero .ig{margin-top:2px}#bar{height:54px}main>.band{padding-top:76px}.band{padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid figure:last-child:nth-child(odd){grid-column:auto}.grid figure:last-child:nth-child(odd) img{aspect-ratio:4/5}#float{left:auto;min-height:44px}#zoom img,#zoom video{padding:12px 72px 0}#zoom p{min-height:0;padding:8px 72px 12px;font-size:19px}}
@@ -85,7 +84,7 @@ h2:focus{outline:none;box-shadow:none}
 <section class="band sheet" id="menu"><div class="in"><div class="top"><h2>Our menu</h2><p>Coffee is the same price hot or cold</p></div><div class="menus" id="menus"></div></div></section>
 <section class="band sheet t" id="merch"><div class="in two"><div class="pair"><img src="p14.webp" alt="Rauda T-shirts and caps on a brass rail" loading="lazy"><img src="p15.webp" alt="Embroidered Rauda caps on a wooden shelf" loading="lazy"></div><div><h2>Take Rauda home</h2><p>Tees with the logo running up the side, and embroidered caps in corduroy, camo and plain cotton. Pick them up at the counter.</p></div></div></section>
 <section class="window visit" id="visit"><div><h2>Come in and enjoy</h2><dl><div><dt>Address</dt><dd>180-14 Hillside Ave<br>Jamaica, NY 11432</dd></div><div><dt>Hours</dt><dd>Open daily<br>8 AM to 12 AM</dd></div><div><dt>Phone</dt><dd><a href="tel:+19297813139">(929) 781-3139</a></dd></div></dl><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rauda+Cafe+180-14+Hillside+Ave+Jamaica+NY+11432" target="_blank" rel="noopener">Get directions</a></div></section>
-</main><button id="pause" aria-label="Pause background video"><i></i></button><footer><div class="in"><span>Rauda Café. Halal, modern, community.</span><span>Demo site. Prices are from the café’s printed menus.</span></div></footer>
+</main><footer><div class="in"><span>Rauda Café. Halal, modern, community.</span><span>Demo site. Prices are from the café’s printed menus.</span></div></footer>
 <a class="btn" id="float" href="https://www.google.com/maps/search/?api=1&amp;query=Rauda+Cafe+180-14+Hillside+Ave+Jamaica+NY+11432" target="_blank" rel="noopener">Get directions</a>
 <dialog id="zoom" aria-label="Photo viewer"><img alt=""><video muted loop playsinline hidden></video><p aria-live="polite"></p><button id="zp" aria-label="Previous photo">‹</button><button id="zn" aria-label="Next photo">›</button><button id="zx" aria-label="Close photo">×</button></dialog>
 <script>{
@@ -108,15 +107,15 @@ const M=[
 ['Food',28,'Tray of patties, a croissant sandwich and coffee','Savory first, then something sweet.',[['Chicken patty','3.00'],['Beef patty','4.00'],['Chicken salad sandwich','6.00'],['Tuna salad sandwich','6.00'],['Honeycomb bread','8.00'],['Orange and chocolate cake','8.00'],['Cookies','5.00']]]];
 $('menus').innerHTML=M.map(([n,,,d,l,x])=>`<section><h3>${n}</h3><p>${d}</p><ul>${l.map(([a,b,c])=>`<li><b>${a}</b><span>${b.split(' / ').map(v=>'$'+v).join(' / ')}</span>${c?`<small>${c}</small>`:''}</li>`).join('')}</ul>${x?`<p class="x">${x}</p>`:''}</section>`).join('');
 const nav=$('nav');$('open').onclick=()=>nav.showModal();$('close').onclick=()=>nav.close();nav.onclick=e=>{if(e.target===nav||e.target.tagName==='A')nav.close()};
-const v=document.querySelector('video'),b=$('pause');let want=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+// films stay still for visitors who ask their device for less motion
+const v=document.querySelector('video'),want=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 // tall film for phones, wide film for monitors; swaps when the screen turns
 const tall=matchMedia('(max-aspect-ratio:3/4)'),pick=()=>v.src=tall.matches?'garden-tall.mp4':'garden.mp4';v.muted=true;pick();tall.onchange=()=>{v.classList.remove('on');pick();sync()};v.onplaying=()=>v.classList.add('on');
-const sync=()=>{want?v.play().catch(()=>{}):v.pause();b.classList.toggle('off',!want);b.setAttribute('aria-label',(want?'Pause':'Play')+' background video')};
-b.onclick=()=>{want=!want;sync()};
-// clips play only while on screen, and follow the pause button
+const sync=()=>{want?v.play().catch(()=>{}):v.pause()};
+// clips play only while on screen
 const clips=[...document.querySelectorAll('main video')],seen=new Set,roll=()=>clips.forEach(c=>{c.muted=true;want&&seen.has(c)&&!$('zoom').open?c.play().catch(()=>{}):c.pause()});
 const co=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));roll()},{rootMargin:'100px 0px'});clips.forEach(c=>co.observe(c));
-b.addEventListener('click',roll);$('zoom').addEventListener('close',()=>{$('zoom').querySelector('video').pause();roll()});
+$('zoom').addEventListener('close',()=>{$('zoom').querySelector('video').pause();roll()});
 sync();
 const io=new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle(e.target.id==='top'?'past':'end',(e.target.id==='top')!==e.isIntersecting)),{rootMargin:'-60px 0px 0px'});
 io.observe($('top'));io.observe($('visit'));

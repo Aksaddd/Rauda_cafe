@@ -18,10 +18,23 @@ Then open http://localhost:8000. Any static host can serve the folder as it is.
 - Photo grids (image, name, price, description): the `G` list just above it
 - Grid tiles that play a clip: the `V` list
 - Sizing: one rule on `html` sets the root size, which grows with the monitor; phone, tablet and sideways-phone rules are at the end of the styles
-- Background video: `garden.mp4` (wide screens) and `garden-tall.mp4` (phones)
+- Catering orders: the `CATER` settings in the script (phone, notice period, hours, items without a price). Prices come from the `M` list
+- Background video: `garden` (wide screens) and `garden-tall` (phones), each as a small AV1 file with an H.264 fallback
 
 ## Confirm before launch
 
 - License for the background recording, which carries a third-party watermark
 - The café's approval to use its Instagram clips and photos
 - Names and prices of items that are not on the printed menu
+- Catering: minimum notice, delivery area, and that the café's number receives text messages
+
+## Catering orders
+
+With `CATER.endpoint` empty, the finished order opens as a text message to the café, and can also be copied. Set `endpoint` to a form or order service address to have orders sent there as JSON instead.
+
+## Keeping hosting costs low
+
+- Browsers keep photos and videos for 30 days (set in `vercel.json`). When you replace a photo or video, give it a new file name so returning visitors see it
+- Clips and photos load only as visitors reach them
+- Visitors who ask their device for less motion or data get still photos, with no background film download
+- Keep any new background video under 2 MB

@@ -17,6 +17,7 @@ Then open http://localhost:8000. Any static host can serve the folder as it is.
 - Menu and prices: the `M` list in the script at the bottom of `index.html`
 - Photo grids (image, name, price, description): the `G` list just above it
 - Grid tiles that play a clip: the `V` list
+- Sizing: one rule on `html` sets the root size, which grows with the monitor; phone, tablet and sideways-phone rules are at the end of the styles
 - Background video: `garden.mp4` (wide screens) and `garden-tall.mp4` (phones)
 
 ## Confirm before launch

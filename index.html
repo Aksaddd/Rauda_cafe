@@ -95,7 +95,7 @@ body{font-weight:600}h1,h2,h3,.brew b,.bread b,.reel figcaption,#zoom p,dialog a
 .v2::after{border-image-source:url(frame-2.webp)}.v3::after{border-image-source:url(frame-3.webp)}
 @media(max-width:760px){.fr{--f:6px}}
 </style></head><body>
-<div id="film" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/4)" srcset="garden-tall-2.webp"><img src="garden-3.webp" alt=""></picture><video muted loop playsinline preload="none"></video></div>
+<div id="film" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/4)" srcset="garden-tall-4.webp"><img src="garden-4.webp" alt=""></picture><video muted loop playsinline preload="none"></video></div>
 <div id="bar"><a class="logo" href="#top" aria-label="Rauda Café, back to top"></a><button id="open" aria-label="Open menu"><i></i></button></div>
 <dialog id="nav" aria-label="Site menu"><button id="close" aria-label="Close menu">×</button><a href="#top">Home</a><a href="#lattes">Lattes and chai</a><a href="#matcha">Matcha and refreshers</a><a href="#honeycomb">Honeycomb bread</a><a href="#kitchen">From the kitchen</a><a href="#baked">Baked goods and sweets</a><a href="#cafe">Inside the café</a><a href="#downstairs">Game room</a><a href="#menu">Full menu</a><a href="#catering">Catering</a><a href="#merch">Merch</a><a href="#visit">Hours and directions</a></dialog>
 <main>
@@ -141,8 +141,11 @@ $('menus').innerHTML=M.map(([n,,,d,l,x])=>`<section><h3>${n}</h3><p>${d}</p><ul>
 const nav=$('nav');$('open').onclick=()=>nav.showModal();$('close').onclick=()=>nav.close();nav.onclick=e=>{if(e.target===nav||e.target.tagName==='A')nav.close()};
 // visitors who ask for less motion or less data get the still photos, and no film is downloaded
 const v=document.querySelector('video'),want=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData);
-// tall film for phones, wide film for monitors; swaps when the screen turns
-const tall=matchMedia('(max-aspect-ratio:3/4)');let av1=v.canPlayType('video/mp4; codecs="av01.0.08M.08"')?'-av1':'',pick=()=>{if(want)v.src=(tall.matches?'garden-tall-2':'garden-3')+av1+'.mp4'};v.onerror=()=>{if(av1&&want){av1='';pick();sync()}};v.muted=true;pick();tall.onchange=()=>{v.classList.remove('on');pick();sync()};v.onplaying=()=>v.classList.add('on');
+// tall film for phones, wide film for monitors (full size on large or high-density screens); swaps when the screen turns
+const tall=matchMedia('(max-aspect-ratio:3/4)');const can=c=>v.canPlayType('video/mp4; codecs="'+c+'"');
+// newest format the browser plays: AV1, then HEVC (most iPhones), then H.264
+const kinds=[can('av01.0.08M.08')?'-av1':0,can('hvc1.1.6.L123.B0')?'-hevc':0,''].filter(k=>k!==0);
+let pick=()=>{if(!want)return;const k=kinds[0],big=k==='-hevc'||k==='-av1'&&innerWidth*devicePixelRatio>2000;v.src=(tall.matches?'garden-tall-4':big?'garden-4-big':'garden-4')+k+'.mp4'};v.onerror=()=>{if(kinds.length>1&&want){kinds.shift();pick();sync()}};v.muted=true;pick();tall.onchange=()=>{v.classList.remove('on');pick();sync()};v.onplaying=()=>v.classList.add('on');
 const sync=()=>{want?v.play().catch(()=>{}):v.pause()};
 // clips play only while on screen
 const clips=[...document.querySelectorAll('main video')],seen=new Set,roll=()=>clips.forEach(c=>{c.muted=true;want&&seen.has(c)&&!$('zoom').open?c.play().catch(()=>{}):c.pause()});

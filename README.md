@@ -19,7 +19,7 @@ Then open http://localhost:8000. Any static host can serve the folder as it is.
 - Grid tiles that play a clip: the `V` list
 - Sizing: one rule on `html` sets the root size, which grows with the monitor; phone, tablet and sideways-phone rules are at the end of the styles
 - Catering orders: the `CATER` settings in the script (phone, notice period, hours, items without a price). Prices come from the `M` list
-- Background video: `garden` (wide screens) and `garden-tall` (phones), each as a small AV1 file with an H.264 fallback
+- Background video: `garden` (wide screens, with a full-size `big` cut for large or high-density ones) and `garden-tall` (phones). Each comes as AV1, HEVC for most iPhones, and an H.264 fallback
 
 ## Catering orders
 

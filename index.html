@@ -99,7 +99,7 @@ body{font-weight:600}h1,h2,h3,.brew b,.bread b,.reel figcaption,#zoom p,dialog a
 .v2::after{border-image-source:url(frame-2.webp)}.v3::after{border-image-source:url(frame-3.webp)}
 @media(max-width:760px){.fr{--f:6px}}
 </style></head><body>
-<div id="film" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/4)" srcset="meadow-tall.webp"><img src="meadow.webp" alt=""></picture><video muted loop playsinline preload="none"></video></div>
+<div id="film" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/4)" srcset="meadow-tall-2.webp"><img src="meadow-2.webp" alt=""></picture><video muted loop playsinline preload="none"></video></div>
 <div id="bar"><a class="logo" href="#top" aria-label="Rauda Café, back to top"></a><button id="open" aria-label="Open menu"><i></i></button></div>
 <dialog id="nav" aria-label="Site menu"><button id="close" aria-label="Close menu">×</button><a href="#top">Home</a><a href="#lattes">Lattes and chai</a><a href="#matcha">Matcha and refreshers</a><a href="#honeycomb">Honeycomb bread</a><a href="#kitchen">From the kitchen</a><a href="#baked">Baked goods and sweets</a><a href="#cafe">Inside the café</a><a href="#downstairs">Game room</a><a href="#menu">Full menu</a><a href="#catering">Catering</a><a href="#merch">Merch</a><a href="#visit">Hours and directions</a></dialog>
 <main>
@@ -149,7 +149,7 @@ const v=document.querySelector('video'),want=!matchMedia('(prefers-reduced-motio
 const tall=matchMedia('(max-aspect-ratio:3/4)');const can=c=>v.canPlayType('video/mp4; codecs="'+c+'"');
 // newest format the browser plays: AV1, then HEVC (most iPhones), then H.264
 const kinds=[can('av01.0.08M.08')?'-av1':0,can('hvc1.2.4.L123.B0')?'-hevc':0,''].filter(k=>k!==0);
-let pick=()=>{if(!want)return;const k=kinds[0],big=k==='-hevc'||k==='-av1'&&innerWidth*devicePixelRatio>2000;v.src=(tall.matches?'meadow-tall':big?'meadow-big':'meadow')+k+'.mp4'};v.onerror=()=>{if(kinds.length>1&&want){kinds.shift();pick();sync()}};v.muted=true;pick();tall.onchange=()=>{v.classList.remove('on');pick();sync()};v.onplaying=()=>v.classList.add('on');
+let pick=()=>{if(!want)return;const k=kinds[0],big=k==='-hevc'||k==='-av1'&&innerWidth*devicePixelRatio>2000;v.src=(tall.matches?'meadow-tall-2':big?'meadow-big-2':'meadow-2')+k+'.mp4'};v.onerror=()=>{if(kinds.length>1&&want){kinds.shift();pick();sync()}};v.muted=true;pick();tall.onchange=()=>{v.classList.remove('on');pick();sync()};v.onplaying=()=>v.classList.add('on');
 const shade=()=>document.getElementById('film').style.setProperty('--shade',Math.min(1,.34+scrollY/innerHeight*1.1).toFixed(2));
 addEventListener('scroll',shade,{passive:true});shade();
 const sync=()=>{want?v.play().catch(()=>{}):v.pause()};

@@ -80,6 +80,14 @@ h2:focus{outline:none;box-shadow:none}
 #order [hidden]{display:none}#otext{margin:1.25rem 0 0;padding:1.25rem;background:#f7f3ef;border:1px solid #cdc1b6;white-space:pre-wrap;overflow-wrap:anywhere;font:1.0625rem/1.6 Figtree}#obody .note{max-width:none;color:var(--soft)}#obody .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 1rem}#ostat:not(:empty){margin-bottom:1rem;font-weight:600}
 @media(max-width:760px){.cater{grid-template-columns:minmax(0,1fr)}#order{width:100%;height:100%;height:100dvh;max-width:none;border-radius:0}#order header,#order footer{padding-left:18px!important;padding-right:18px!important}#obody{padding:14px 18px 28px}#order .btn{padding:0 16px}.of{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 12px}.of .m{grid-column:1/-1}}
 @media(max-height:500px){#order{height:100%;height:100dvh}#order header{padding-top:4px;padding-bottom:4px}#order header p{display:none}#order footer{padding-top:6px!important;padding-bottom:6px!important}}
+/* bolder text and framed media, so both stand apart from the film. Marcellus has one weight, so a thin stroke thickens it */
+:root{--soft:#43382f;--frame:#54301c}
+body{font-weight:600}h1,h2,h3,.brew b,.bread b,.reel figcaption,#zoom p,dialog a,#order summary,#order footer b{-webkit-text-stroke:.028em currentColor}
+.grid h3 span,#order summary i,.btn{-webkit-text-stroke:0}.grid h3 span{font-weight:700;flex:none}.btn,#order .btn,.cater .btn{font-weight:700}.menus li b,.of label,.of legend{font-weight:700}
+.grid p,.top p,.brew p,.bread p,.cater p{color:#f8f0e6}.sheet .top p,.two p{color:var(--soft)}
+.window,.band:not(.sheet){text-shadow:0 1px 3px #140d08e6,0 0 .875rem #140d08b3}.btn,#float{text-shadow:none}
+.grid img,.grid video,.brew video,.bread img,.reel img,.pair img,.cater img{border:.3125rem solid var(--frame);box-shadow:0 .5rem 1.5rem #140d0880}
+@media(max-width:760px){.grid img,.grid video,.brew video,.bread img,.reel img,.pair img,.cater img{border-width:4px}}
 </style></head><body>
 <div id="film" aria-hidden="true"><picture><source media="(max-aspect-ratio:3/4)" srcset="garden-tall-2.webp"><img src="garden-2.webp" alt=""></picture><video muted loop playsinline preload="none"></video></div>
 <div id="bar"><a class="logo" href="#top" aria-label="Rauda Café, back to top"></a><button id="open" aria-label="Open menu"><i></i></button></div>
